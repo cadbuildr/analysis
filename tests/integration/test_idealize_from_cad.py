@@ -83,6 +83,7 @@ def test_ground_member_places_parts_from_the_dag() -> None:
     assert rail.orientation == pytest.approx((0.0, 0.0, 1.0))
 
 
+@pytest.mark.opensees
 def test_goalpost_solves_and_balances() -> None:
     m = idealize_members(_goalpost()).model
     for nid in nodes_at(m, z=0.0):

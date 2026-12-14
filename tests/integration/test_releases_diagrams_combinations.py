@@ -43,6 +43,7 @@ def _model(span=6.0, **releases) -> AnalysisModel:
     return m
 
 
+@pytest.mark.opensees
 def test_released_end_makes_a_propped_cantilever() -> None:
     span, w, p = 6.0, 5000.0, 10e3
     m = _model(span, release_start=True)
@@ -64,6 +65,7 @@ def test_released_end_makes_a_propped_cantilever() -> None:
     )
 
 
+@pytest.mark.opensees
 def test_member_diagram_simply_supported_udl() -> None:
     span, w = 6.0, 5000.0
     m = _model(span)
@@ -87,6 +89,7 @@ def test_member_diagram_simply_supported_udl() -> None:
     assert d[-1].my == pytest.approx(r.element_forces_by_id["beam__2"][10], abs=1e-6)
 
 
+@pytest.mark.opensees
 def test_en1990_generator_and_envelope() -> None:
     combos = en1990(["G"], {"Q": "A", "W": "wind"})
     by = {c.name: {t.load_case: t.factor for t in c.terms} for c in combos}

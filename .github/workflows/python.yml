@@ -20,6 +20,10 @@ jobs:
         python-version: ["3.11", "3.12"]
     steps:
       - uses: actions/checkout@v4
+      - name: System libraries for gmsh
+        # The gmsh wheel links libGLU and X11 font/cursor libraries that
+        # ubuntu-latest doesn't ship.
+        run: sudo apt-get update -q && sudo apt-get install -y -q libglu1-mesa libxcursor1 libxft2 libxinerama1
       - name: Install uv
         uses: astral-sh/setup-uv@v6
       - name: Set up Python

@@ -63,6 +63,7 @@ def tip_deflection(design, family=None, **options):
     return ideal, np.mean([result.displacements_by_node[n] for n in tip], axis=0)
 
 
+@pytest.mark.opensees
 def test_bracket_as_shells_and_as_solids_agree():
     shell, as_shell = tip_deflection(bracket(), "shell", size=T)
     solid, as_solid = tip_deflection(bracket(), "solid", size=T)
@@ -96,6 +97,7 @@ def test_the_policy_chooses_the_family():
         idealize_sheet_metal(bracket(), STEEL, context=beams)
 
 
+@pytest.mark.opensees
 def test_a_pilot_hole_is_unsupported_until_it_is_defeatured():
     drilled = bracket(pilot_hole=3.0)
     with pytest.raises(UnsupportedModelError, match="SheetMetalCut"):
