@@ -71,6 +71,7 @@ def test_connect_merges_coincident_nodes_and_splits_t_junctions() -> None:
     assert floating_nodes(m) == []
 
 
+@pytest.mark.opensees
 def test_singular_model_names_floating_nodes() -> None:
     m = _base_model()
     for nid, x in (("a", 0), ("b", 2), ("c", 2), ("d", 4)):
@@ -87,6 +88,7 @@ def test_singular_model_names_floating_nodes() -> None:
     solve_static(m, "P")  # now a 4 m cantilever
 
 
+@pytest.mark.opensees
 def test_simply_supported_beam_matches_closed_form() -> None:
     span, p = 6.0, 10e3
     m = _base_model()
@@ -110,6 +112,7 @@ def test_simply_supported_beam_matches_closed_form() -> None:
     assert r.reactions_by_node["a"][2] == pytest.approx(p / 2)
 
 
+@pytest.mark.opensees
 def test_combination_is_linear_superposition() -> None:
     m = _base_model()
     m.add_node(Node("a", 0, 0, 0))
@@ -133,6 +136,7 @@ def test_combination_is_linear_superposition() -> None:
         solve_static(m, "W")
 
 
+@pytest.mark.opensees
 def test_beam_orientation_selects_bending_axis() -> None:
     """Depth along global Y: a vertical tip load now bends the weak axis."""
     m = _base_model()
@@ -151,6 +155,7 @@ def test_beam_orientation_selects_bending_axis() -> None:
     assert math.isfinite(r.max_displacement()[1])
 
 
+@pytest.mark.opensees
 def test_element_loads_are_exact_on_a_coarse_mesh() -> None:
     """Fixed-fixed beam in 2 pieces: end moments wL²/12, midspan wL⁴/384EI;
     a 2-piece simply supported beam: midspan 5wL⁴/384EI — the lumped option

@@ -10,6 +10,7 @@ from cadbuildr.analysis.core.materials import MaterialModel
 from cadbuildr.analysis.core.sections import SectionModel
 
 
+@pytest.mark.opensees
 @pytest.mark.integration
 def test_opensees_static_solver_smoke() -> None:
     model = AnalysisModel()

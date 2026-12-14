@@ -50,6 +50,7 @@ def _build_cantilever(load_n: float, length: float, n_segments: int) -> Analysis
     return model
 
 
+@pytest.mark.opensees
 @pytest.mark.integration
 def test_hbeam_tip_deflection_matches_euler_bernoulli_cantilever() -> None:
     length = 2.5
