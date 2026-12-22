@@ -9,7 +9,7 @@ authors = [
     {name = "CADbuildr Team"},
 ]
 dependencies = [
-    "numpy>=2.2.6,<3.0.0",
+    "numpy>=2.0,<3.0.0",
     "cadbuildr-foundation>=0.4.1,<0.5.0",
 ]
 
