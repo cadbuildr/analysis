@@ -1,3 +1,10 @@
+"""PDF report of an H-beam under load: a desktop script, not a workspace design.
+
+Needs OpenSees, Gmsh and matplotlib. From a clone of this repository:
+
+    uv run --extra opensees --extra gmsh --extra viz python examples/generate_hbeam_exponential_report.py
+"""
+
 from __future__ import annotations
 
 from dataclasses import dataclass

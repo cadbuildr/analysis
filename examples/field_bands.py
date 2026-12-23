@@ -6,6 +6,8 @@ samples are grouped into bands, and each band becomes a part made of thin
 rectangular slabs, painted with one step of the CADbuildr brand orange
 scale. The output is a
 Foundation script that runs with the published Foundation API.
+
+Sampling a field needs scipy, which is in the ``fem`` extra.
 """
 
 from __future__ import annotations
