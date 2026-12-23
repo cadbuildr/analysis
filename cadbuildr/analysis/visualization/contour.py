@@ -37,7 +37,7 @@ def plot_surface_deformation_contour(
 
     vmax = float(umag.max()) if float(umag.max()) > 0.0 else 1.0
     norm = Normalize(vmin=float(umag.min()), vmax=vmax)
-    cmap = cm.get_cmap("turbo")
+    cmap = plt.get_cmap("turbo")
     face_colors = cmap(norm(face_values))
 
     fig = plt.figure(figsize=(11, 5.6))
