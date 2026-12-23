@@ -1,7 +1,5 @@
 # cadbuildr-analysis
 
-## Summary
-
 Shared, solver-agnostic structural analysis: an SI beam model, idealization from
 CAD (member parts, `cadbuildr.frames` layouts), connectivity, section properties,
 load combinations, an OpenSees static backend and equilibrium checks.
@@ -36,27 +34,6 @@ Foundation DAG / frames layout --idealize--> AnalysisModel --solve--> StaticResu
                                                   |                        |
                                    connect / loads / combinations   check_equilibrium, plots
 ```
-
-## Guidelines
-
-- Geometry comes from the DAG, never re-drawn.
-- No shape-specific builders, part-name or node-id branching in reusable code.
-- Analysis model is SI (m, N, Pa); CAD inputs are mm, converted only in `interop/`.
-- Fail loudly with named errors (`SingularModelError`, `UnknownLoadCaseError`, ...).
-- State solver scope: the OpenSees backend assembles beams, 4-node shells and 8-node bricks (bricks not mixed with the other two).
-- Every solved example checks equilibrium (`check_equilibrium`), not only formulas.
-- Closed-form benchmarks live in tests/examples, never in the generic pipeline.
-
-## Dependencies
-
-### Upstream
-
-- cadbuildr-foundation (the materials library `cadbuildr.foundation.materials`; `interop` reads Foundation assemblies)
-- openseespy (optional, `[opensees]` extra: the beam solver; see "Licence of the beam solver")
-
-### Downstream
-
-- cadbuildr-architecture (`timber` and `steel`, through its `[analysis]` extra)
 
 ## Releases, diagrams and combinations
 

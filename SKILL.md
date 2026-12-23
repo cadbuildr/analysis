@@ -1,6 +1,6 @@
 ---
 name: cadbuildr-analysis
-description: How to run structural (beam) analysis on CADbuildr models with cadbuildr.analysis — idealize member parts or a cadbuildr.frames weldment from the DAG, connect members, supports, exact line loads, self weight, load combinations, OpenSees linear static solve, equilibrium validation, section properties from geometry, and how to report results honestly.
+description: "Covers beam analysis with cadbuildr.analysis: idealize members or frames, supports, loads, combinations, OpenSees solve. Read before reporting stresses."
 ---
 
 # cadbuildr-analysis
