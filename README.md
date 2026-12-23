@@ -8,22 +8,18 @@ load combinations, an OpenSees static backend and equilibrium checks.
 
 ## Install
 
-`cadbuildr-analysis` 0.1.0 needs `cadbuildr-foundation` 0.4.1, which is tagged
-on its open repo but not yet on PyPI. Until it is, install from a clone with
-[uv](https://docs.astral.sh/uv/), which builds foundation from its `v0.4.1`
-tag (needs a Rust toolchain):
-
-```bash
-git clone https://github.com/cadbuildr/cadbuildr-analysis
-cd cadbuildr-analysis
-uv sync --all-extras
-```
-
-Once foundation 0.4.1 is on PyPI, `pip` works too:
-
 ```bash
 pip install cadbuildr-analysis            # model, idealization, checks
 pip install "cadbuildr-analysis[opensees]"  # + the OpenSees beam solver (Python 3.12+)
+```
+
+It installs `cadbuildr-foundation` 0.4.1 or later. To work on the library, use a clone
+with [uv](https://docs.astral.sh/uv/):
+
+```bash
+git clone https://github.com/cadbuildr/analysis
+cd analysis
+uv sync --all-extras
 ```
 
 OpenSeesPy is free for research, education and internal use; see
