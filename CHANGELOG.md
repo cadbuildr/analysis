@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.1.1
+
+- `plot_surface_deformation_contour` works with matplotlib 3.11, which has no
+  `matplotlib.cm.get_cmap`.
+- `examples/field_bands.py` and `examples/generate_hbeam_exponential_report.py`
+  name the extras they need.
+
 ## 0.1.0
 
 Released 2026-12-10. Needs `cadbuildr-foundation>=0.4.1`.
