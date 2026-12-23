@@ -77,3 +77,7 @@ build-backend = "hatchling.build"
 
 [tool.cadbuildr.project]
 template = "library"
+
+[tool.cadbuildr.library]
+# The package to import, read on every publish.
+import_root = "cadbuildr.analysis"
