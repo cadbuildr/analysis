@@ -1,0 +1,4 @@
+models:
+  cantilever:
+    title: Cantilever beam with its load patch
+    file: views/cantilever.py
